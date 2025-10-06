@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://cy3djnl2igv3e"]
+
+[ext_resource type="Texture2D" uid="uid://bcpyfo11gg140" path="res://img/health.png" id="1_783l2"]
+
+[node name="HealthUnit" type="TextureRect"]
+custom_minimum_size = Vector2(14, 14)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_783l2")
+expand_mode = 2
+stretch_mode = 5

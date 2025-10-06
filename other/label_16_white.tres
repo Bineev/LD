@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://bj6jg0pdxruvp"]
+
+[ext_resource type="FontFile" uid="uid://dcuyscftvll0w" path="res://fonts/HopeGold.ttf" id="1_wqrfb"]
+
+[resource]
+font = ExtResource("1_wqrfb")
+font_color = Color(1, 1, 0.819608, 1)

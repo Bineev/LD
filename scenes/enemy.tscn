@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://5jx0kv3r015c"]
+
+[ext_resource type="Script" uid="uid://xd6ks3712kew" path="res://scripts/enemy.gd" id="1_7p1mj"]
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 65
+collision_mask = 289
+script = ExtResource("1_7p1mj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(0, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="monitoring_area" type="Area2D" parent="."]
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="monitoring_area"]
+position = Vector2(0, 1)
+
+[node name="run_timer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.5
+one_shot = true
+
+[node name="player_attack_area" type="Area2D" parent="."]
+unique_name_in_owner = true
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player_attack_area"]
+
+[connection signal="body_entered" from="monitoring_area" to="." method="_on_monitoring_area_body_entered"]
+[connection signal="body_exited" from="monitoring_area" to="." method="_on_monitoring_area_body_exited"]
+[connection signal="timeout" from="run_timer" to="." method="_on_run_timer_timeout"]
+[connection signal="body_entered" from="player_attack_area" to="." method="_on_player_attack_area_body_entered"]

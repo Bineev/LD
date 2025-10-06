@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://0c62kbidxkg"]
+
+[ext_resource type="PackedScene" uid="uid://cgh0d6r6nhlo8" path="res://scenes/res.tscn" id="1_crfcw"]
+[ext_resource type="Texture2D" uid="uid://c5slts1jgrjsq" path="res://img/bio.png" id="2_6ptis"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1evxl"]
+size = Vector2(6, 6)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6ptis"]
+radius = 7.0
+
+[node name="Bio" instance=ExtResource("1_crfcw")]
+res_type = 1
+res_count = 1.0
+
+[node name="CollisionShape2D" parent="." index="0"]
+shape = SubResource("RectangleShape2D_1evxl")
+
+[node name="Sprite2D" parent="." index="1"]
+texture = ExtResource("2_6ptis")
+
+[node name="CollisionShape2D" parent="consume_area" index="0"]
+shape = SubResource("CircleShape2D_6ptis")

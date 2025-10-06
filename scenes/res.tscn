@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3 uid="uid://cgh0d6r6nhlo8"]
+
+[ext_resource type="Script" uid="uid://20rsfvl2wtv2" path="res://scripts/res.gd" id="1_1lrjh"]
+
+[node name="Res" type="Area2D"]
+collision_layer = 16
+collision_mask = 0
+monitorable = false
+script = ExtResource("1_1lrjh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+
+[node name="consume_area" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 128
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="consume_area"]
+
+[connection signal="body_entered" from="consume_area" to="." method="_on_consume_area_body_entered"]
