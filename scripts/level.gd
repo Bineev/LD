@@ -18,22 +18,29 @@ class_name Level
 
 var previous_exploring_timer_time: int
 var is_should_update_timer_text: bool = true
+var is_radiation_phase_start: bool
 
 func _ready() -> void:
 	player.level = self
 	SignalManager.on_cell_destroy.connect(destroy_cell)
 	SignalManager.on_player_get_res.connect(update_ui)
 	SignalManager.on_player_get_hit.connect(update_ui)
+	SignalManager.on_player_exit_from_base.connect(start_radiation_timer)
 	update_ui()
+
+
+func _process(delta: float) -> void:
+	if is_should_update_timer_text and player.is_out_base:
+		update_timer()
+
+
+func start_radiation_timer():
+	print(player.exploring_time)
 	exploring_timer.wait_time = player.exploring_time
 	exploring_timer.start()
 	to_death_timer.wait_time = player.time_to_remove_health_unit
 
 
-func _process(delta: float) -> void:
-	if is_should_update_timer_text:
-		update_timer()
-	
 
 func get_tile_map_layer():
 	return tile_map_layer
@@ -89,3 +96,6 @@ func update_timer():
 		label_exploring_time.text = "!!! attention !!!\n radiation level exceeded"
 		is_should_update_timer_text = false
 		animplayer_danger.play("danger")
+		is_radiation_phase_start = true
+	if player.is_at_base and is_radiation_phase_start:
+		print("start dialog then player die")

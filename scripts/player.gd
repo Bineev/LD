@@ -34,6 +34,8 @@ var is_can_shoot: bool = true
 var is_shooting: bool
 var is_can_be_hitted: bool = true
 var is_dead: bool
+var is_at_base: bool
+var is_out_base: bool
 var cell_dict : Array[Dictionary]
 var level : Level
 

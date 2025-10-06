@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://ymlsow4kmyt6"]
+
+[ext_resource type="Script" uid="uid://cto5x173qsl5" path="res://scripts/base.gd" id="1_baglu"]
+[ext_resource type="Texture2D" uid="uid://bfy46ii88hp15" path="res://img/base.png" id="1_pvqg0"]
+[ext_resource type="LabelSettings" uid="uid://bj6jg0pdxruvp" path="res://other/label_16_white.tres" id="3_t45w4"]
+
+[node name="Base" type="Area2D"]
+collision_layer = 0
+collision_mask = 128
+script = ExtResource("1_baglu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_pvqg0")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-63, 30, -63, 30, -64, 26, -61, 26, -61, -23, -59, -28, -57, -30, -55, -31, -52, -32, 51, -32, 52, -32, 55, -31, 57, -30, 58, -29, 59, -28, 60, -26, 61, -23, 61, 26, 64, 26, 64, 32, -64, 32, -64, 26)
+
+[node name="res_transition_timer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 0.1
+
+[node name="base_ore_count" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = -44.0
+offset_top = -26.0
+offset_right = -4.0
+offset_bottom = -3.0
+label_settings = ExtResource("3_t45w4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="base_bio_count" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 7.0
+offset_top = -26.0
+offset_right = 47.0
+offset_bottom = -3.0
+label_settings = ExtResource("3_t45w4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="timeout" from="res_transition_timer" to="." method="_on_res_transition_timer_timeout"]
