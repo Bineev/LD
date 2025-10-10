@@ -43,6 +43,7 @@ func update_ui():
 
 
 func _on_body_exited(body: Node2D) -> void:
+	player.is_at_base = false
 	if player.is_out_base:
 		return
 	player.is_out_base = true

@@ -4,6 +4,8 @@ class_name Player
 
 @export var bullet: PackedScene
 
+@export var player_name: String = "Subject"
+@export var player_number: int = 2289
 @export var speed: float = 100
 @export var jump_speed: float = -200
 @export var accel: float = 0.5
@@ -198,7 +200,7 @@ func get_hit(damage: float, enemy_pos_x: float):
 	current_health = clamp(current_health - damage, 0, health)
 	SignalManager.on_player_get_hit.emit()
 	if current_health <= 0:
-		die()
+		level.player_die_in_field()
 	current_state = STATE.HIT
 	if enemy_pos_x > global_position.x:
 		last_atack_side = -1
@@ -225,6 +227,8 @@ func _on_hit_timer_timeout() -> void:
 
 
 func resp_new_player():
+	current_state = STATE.IDLE
+	global_position = Vector2(129, 116)
 	bio = 0
 	ore = 0
 	current_health = health
@@ -232,3 +236,6 @@ func resp_new_player():
 	is_can_be_hitted = true
 	is_dead = false
 	is_can_shoot = true
+	player_number += 1
+	is_at_base = true
+	is_out_base = false

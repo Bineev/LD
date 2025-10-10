@@ -149,7 +149,8 @@ radius = 47.0106
 collision_layer = 385
 script = ExtResource("1_g2els")
 bullet = ExtResource("2_qhqgy")
-exploring_time = 60.0
+exploring_time = 15.0
+time_to_remove_health_unit = 5.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 unique_name_in_owner = true
